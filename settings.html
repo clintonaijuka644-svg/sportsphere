@@ -97,5 +97,17 @@
       <span>›</span>
     </div>
   </main>
+  <script>
+  const toggle = document.getElementById("notificationsToggle");
+
+  toggle.checked = localStorage.getItem("sportsphereNotifications") !== "off";
+
+  toggle.addEventListener("change", function () {
+    localStorage.setItem(
+      "sportsphereNotifications",
+      this.checked ? "on" : "off"
+    );
+  });
+  </script>
 </body>
 </html>
