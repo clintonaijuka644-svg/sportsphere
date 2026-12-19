@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy | SPORTSPHERE</title>
+  <link rel="stylesheet" href="style.css?v=4">
+  <style>
+    .privacy-page {
+      max-width: 600px;
+      margin: 25px auto;
+      padding: 18px;
+    }
+    .privacy-page h1 {
+      font-size: 24px;
+      margin: 22px 0;
+    }
+    .privacy-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 17px 2px;
+      border-bottom: 1px solid var(--border);
+    }
+    .privacy-row strong {
+      display: block;
+      font-size: 15px;
+    }
+    .privacy-row small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .privacy-row input {
+      accent-color: var(--green);
+    }
+    .back-link {
+      color: var(--green);
+      text-decoration: none;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <main class="privacy-page">
+    <a class="back-link" href="settings.html">← Settings</a>
+    <h1>Privacy</h1>
+
+    <div class="privacy-row">
+      <div>
+        <strong>Profile Visibility</strong>
+        <small>Allow others to view your profile</small>
+      </div>
+      <input type="checkbox" id="profileVisibility">
+    </div>
+
+    <div class="privacy-row">
+      <div>
+        <strong>Activity Status</strong>
+        <small>Show when you are active</small>
+      </div>
+      <input type="checkbox" id="activityStatus">
+    </div>
+
+    <div class="privacy-row">
+      <div>
+        <strong>Personalized Content</strong>
+        <small>Use preferences to customize content</small>
+      </div>
+      <input type="checkbox" id="personalizedContent">
+    </div>
+  </main>
+
+  <script>
+    const privacyOptions = [
+      "profileVisibility",
+      "activityStatus",
+      "personalizedContent"
+    ];
+
+    privacyOptions.forEach(function(id) {
+      const control = document.getElementById(id);
+      const key = "sportsphere_" + id;
+      const saved = localStorage.getItem(key);
+
+      control.checked = saved === null ? true : saved === "on";
+
+      control.addEventListener("change", function() {
+        localStorage.setItem(key, this.checked ? "on" : "off");
+      });
+    });
+  </script>
+</body>
+</html>
