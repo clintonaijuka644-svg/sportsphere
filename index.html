@@ -5,60 +5,80 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080d18">
-  <title>SPORTSPHERE | Sports Central</title>
+  <title>SPORTSPHERE | Sports Centre</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header class="topbar">
-    <a href="#" class="brand">
-      <span class="brand-icon">S</span>
-      SPORT<span>SPHERE</span>
-    </a>
+<header class="topbar">
+  <a href="#" class="brand">
+    <span class="brand-icon">S</span>
+    SPORT<span>SPHERE</span>
+  </a>
 
-    <button class="menu-btn" id="menuBtn">☰</button>
+  <button class="menu-btn" id="menuBtn">☰</button>
 
-    <nav id="navigation">
-      <a href="#" class="active">Home</a>
-      <a href="#matches">Matches</a>
-      <a href="#leagues">Leagues</a>
-      <a href="#news">News</a>
-    </nav>
+  <nav id="navigation">
+    <a href="#" class="active">Home</a>
+    <a href="#matches">Live Scores</a>
+    <a href="#fixtures">Fixtures</a>
+    <a href="#news">News</a>
+  </nav>
 
-    <div class="header-label">SPORTS CENTRAL</div>
-  </header>
+  <div class="header-label">YOUR SPORTS CENTRE</div>
+</header>
 
-  <main>
-    <section class="hero">
-      <div class="hero-content">
-        <span class="eyebrow">YOUR WORLD OF SPORTS</span>
-        <h1>EVERY MATCH.<br><span>EVERY MOMENT.</span></h1>
-        <p>Explore football fixtures, scores, competitions and sports information.</p>
-        <a href="#matches" class="primary-btn">Explore Matches →</a>
+<div class="dashboard">
+
+  <aside class="sidebar left-sidebar" id="leftSidebar">
+    <h3>SPORTS</h3>
+    <a href="#matches">⚽ Football</a>
+    <a href="#matches">🏀 Basketball</a>
+    <a href="#matches">🎾 Tennis</a>
+    <a href="#matches">🏐 Volleyball</a>
+    <a href="#matches">🏏 Cricket</a>
+
+    <h3>COMPETITIONS</h3>
+    <a href="#leagues">🏆 Premier League</a>
+    <a href="#leagues">🇪🇸 La Liga</a>
+    <a href="#leagues">🇩🇪 Bundesliga</a>
+    <a href="#leagues">🇮🇹 Serie A</a>
+    <a href="#leagues">🌍 AFCON</a>
+    <a href="#leagues">🌐 Champions League</a>
+  </aside>
+
+  <main class="main-content">
+
+    <section class="welcome-banner">
+      <div>
+        <span class="eyebrow">WELCOME TO SPORTSPHERE</span>
+        <h1>THE WORLD OF SPORTS</h1>
+        <p>Scores, fixtures, competitions and everything happening in sports.</p>
       </div>
-      <div class="hero-decoration">⚽</div>
-    </section>
-
-    <section class="stats">
-      <div><strong>24/7</strong><span>Sports coverage</span></div>
-      <div><strong>GLOBAL</strong><span>Competitions</span></div>
-      <div><strong>LIVE</strong><span>Score updates</span></div>
+      <div class="banner-ball">⚽</div>
     </section>
 
     <section class="section" id="matches">
       <div class="section-heading">
-        <div>
-          <span class="eyebrow">STAY UPDATED</span>
-          <h2>Featured Matches</h2>
-        </div>
-        <span class="live-label">● DEMO DATA</span>
+        <h2>Featured Matches</h2>
+        <span class="demo-label">DEMO SCORES</span>
       </div>
       <div id="matchList" class="match-grid"></div>
     </section>
 
+    <section class="section" id="fixtures">
+      <div class="section-heading">
+        <h2>Upcoming Fixtures</h2>
+      </div>
+      <div class="fixture-panel">
+        <p>Match schedules will appear here.</p>
+      </div>
+    </section>
+
     <section class="section" id="leagues">
-      <span class="eyebrow">FOLLOW YOUR FAVOURITES</span>
-      <h2>Popular Competitions</h2>
+      <div class="section-heading">
+        <h2>Popular Competitions</h2>
+      </div>
       <div class="league-grid">
         <div class="league">🏴 Premier League</div>
         <div class="league">🇪🇸 La Liga</div>
@@ -69,19 +89,51 @@
       </div>
     </section>
 
-    <section class="section news" id="news">
-      <span class="eyebrow">SPORTS WORLD</span>
-      <h2>More Than Just Scores</h2>
-      <p>Discover competitions, teams, match information and the stories behind the game.</p>
+    <section class="section" id="news">
+      <h2>Sports News</h2>
+      <div class="fixture-panel">
+        <p>Latest sports stories will appear here.</p>
+      </div>
     </section>
+
   </main>
 
-  <footer>
-    <div class="brand">SPORT<span>SPHERE</span></div>
-    <p>Sports information. Connected to the world.</p>
-    <small>Educational demonstration platform.</small>
-  </footer>
+  <aside class="sidebar right-sidebar">
+    <h3>SPORTS CENTRE</h3>
 
-  <script src="script.js"></script>
+    <div class="side-card">
+      <span class="side-label">TODAY</span>
+      <h4>Match Centre</h4>
+      <p>Follow scores and match information.</p>
+    </div>
+
+    <div class="side-card">
+      <span class="side-label">COMPETITIONS</span>
+      <h4>League Standings</h4>
+      <p>Explore team positions and competition tables.</p>
+    </div>
+
+    <div class="side-card">
+      <span class="side-label">LATEST</span>
+      <h4>Sports Updates</h4>
+      <p>Discover stories from around the world.</p>
+    </div>
+
+    <div class="side-card">
+      <span class="side-label">DISCOVER</span>
+      <h4>More Sports</h4>
+      <p>Explore different sports and competitions.</p>
+    </div>
+  </aside>
+
+</div>
+
+<footer>
+  <strong>SPORTSPHERE</strong>
+  <p>Sports information. Connected to the world.</p>
+  <small>Educational sports platform.</small>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>
