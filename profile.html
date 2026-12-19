@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111414">
+<title>My Profile | SPORTSPHERE</title>
+<link rel="stylesheet" href="style.css?v=4">
+<style>
+.profile-page {
+  max-width: 850px;
+  margin: auto;
+  padding: 22px 15px 100px;
+}
+.profile-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+.balance {
+  background: #242a2a;
+  border: 1px solid rgba(255,255,255,.08);
+  padding: 11px 15px;
+  border-radius: 9px;
+  color: #a5ef00;
+  font-weight: bold;
+}
+.profile-title {
+  font-size: 23px;
+  margin-bottom: 20px;
+}
+.profile-box {
+  background: #242a2a;
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 12px;
+  padding: 17px;
+  margin-bottom: 15px;
+}
+.profile-box h3 {
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+.profile-field {
+  display: block;
+  margin-bottom: 13px;
+}
+.profile-field input {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  padding: 13px;
+  background: #1b2020;
+  border: 1px solid #394141;
+  border-radius: 7px;
+  color: white;
+  outline: none;
+}
+.profile-field input:focus {
+  border-color: #a5ef00;
+}
+.profile-save {
+  width: 100%;
+  padding: 13px;
+  background: #a5ef00;
+  border: 0;
+  border-radius: 8px;
+  font-weight: bold;
+  color: #111414;
+}
+.profile-links {
+  display: grid;
+  gap: 10px;
+}
+.profile-links a {
+  display: flex;
+  justify-content: space-between;
+  background: #1b2020;
+  border-radius: 8px;
+  padding: 14px;
+}
+.profile-links a span:last-child {
+  color: #a5ef00;
+}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <a href="index.html" class="brand">
+    <span class="brand-symbol">S</span>
+    SPORT<span>SPHERE</span>
+  </a>
+  <div class="balance">Points: 0</div>
+</header>
+
+<main class="profile-page">
+
+  <h1 class="profile-title">My Profile</h1>
+
+  <section class="profile-box">
+    <h3>Personal Details</h3>
+
+    <label class="profile-field">
+      Name
+      <input type="text" placeholder="Enter name">
+    </label>
+
+    <label class="profile-field">
+      Email
+      <input type="email" placeholder="Enter email">
+    </label>
+
+    <label class="profile-field">
+      Country
+      <input type="text" value="Uganda">
+    </label>
+
+    <button class="profile-save" type="button">
+      Save Changes
+    </button>
+  </section>
+
+  <section class="profile-box">
+    <h3>My Sports</h3>
+    <div class="profile-links">
+      <a href="index.html#football">Football <span>→</span></a>
+      <a href="index.html#basketball">Basketball <span>→</span></a>
+      <a href="index.html#tennis">Tennis <span>→</span></a>
+    </div>
+  </section>
+
+  <section class="profile-box">
+    <div class="profile-links">
+      <a href="#">Favourite Teams <span>→</span></a>
+      <a href="#">Notifications <span>→</span></a>
+      <a href="#">Settings <span>→</span></a>
+      <a href="index.html">Back to Home <span>→</span></a>
+    </div>
+  </section>
+
+</main>
+
+</body>
+</html>
