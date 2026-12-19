@@ -1,191 +1,365 @@
 
-const SPORTS_TRANSLATIONS = {
-  "Home": "Nyumbani",
-  "Sports": "Michezo",
-  "Football": "Mpira wa Miguu",
-  "Basketball": "Mpira wa Kikapu",
-  "Tennis": "Tenisi",
-  "News": "Habari",
-  "Fixtures": "Ratiba",
-  "Results": "Matokeo",
-  "Standings": "Msimamo",
-  "Explore": "Gundua",
-  "Profile": "Wasifu",
-  "My Profile": "Wasifu Wangu",
-  "Settings": "Mipangilio",
-  "Account": "Akaunti",
-  "Account Settings": "Mipangilio ya Akaunti",
-  "Privacy": "Faragha",
-  "Privacy Settings": "Mipangilio ya Faragha",
-  "Notifications": "Arifa",
-  "Language": "Lugha",
-  "Appearance": "Muonekano",
-  "Security": "Usalama",
-  "Log Out": "Ondoka",
-  "Save Changes": "Hifadhi Mabadiliko",
-  "Save Profile": "Hifadhi Wasifu",
-  "Edit Profile": "Hariri Wasifu",
-  "Points History": "Historia ya Pointi",
-  "Favourite Teams": "Timu Ninazopenda",
-  "My Sports": "Michezo Yangu",
-  "Back to Home": "Rudi Nyumbani",
-  "Full Name": "Jina Kamili",
-  "Email Address": "Anwani ya Barua Pepe",
-  "Username": "Jina la Mtumiaji",
-  "Country": "Nchi",
-  "Name": "Jina",
-  "Email": "Barua Pepe",
-  "Uganda": "Uganda",
-  "Today": "Leo",
-  "Yesterday": "Jana",
-  "Tomorrow": "Kesho",
-  "Live": "Moja kwa Moja",
-  "Upcoming": "Inayofuata",
-  "Completed": "Imekamilika",
-  "Featured Matches": "Mechi Maarufu",
-  "Upcoming Fixtures": "Ratiba Zijazo",
-  "Latest Sports News": "Habari za Hivi Karibuni za Michezo",
-  "Experience the world of sports": "Furahia ulimwengu wa michezo",
-  "Discover competitions, teams and sporting stories.": "Gundua mashindano, timu na habari za michezo.",
-  "Football Central": "Kituo cha Mpira wa Miguu",
-  "Basketball Central": "Kituo cha Mpira wa Kikapu",
-  "Tennis Central": "Kituo cha Tenisi",
-  "Search": "Tafuta",
-  "Search sports...": "Tafuta michezo...",
-  "Loading...": "Inapakia...",
-  "No results found": "Hakuna matokeo yaliyopatikana",
-  "English": "Kiingereza",
-  "Swahili": "Kiswahili",
-  "Dark": "Giza",
-  "Light": "Mwanga",
-  "← Back": "← Rudi",
-  "← Settings": "← Mipangilio",
-  "Account information": "Taarifa za akaunti",
-  "Notification preferences": "Mipangilio ya arifa",
-  "Privacy preferences": "Mipangilio ya faragha",
-  "Account security": "Usalama wa akaunti",
-  "Profile Visibility": "Mwonekano wa Wasifu",
-  "Allow others to view your profile": "Ruhusu wengine kuona wasifu wako",
-  "Activity Status": "Hali ya Shughuli",
-  "Show when you are active": "Onyesha unapokuwa mtandaoni",
-  "Personalized Content": "Maudhui Yanayokufaa",
-  "Use preferences to customize content": "Tumia mapendeleo kubinafsisha maudhui",
-  "Enter full name": "Weka jina kamili",
-  "Enter email address": "Weka anwani ya barua pepe",
-  "Enter username": "Weka jina la mtumiaji",
-  "Enter country": "Weka nchi",
-  "Your name": "Jina lako",
-  "Email address": "Anwani ya barua pepe",
-  "Points": "Pointi",
-  "Your world of sports.": "Ulimwengu wako wa michezo.",
-  "Independent sports information platform.": "Jukwaa huru la taarifa za michezo."
-};
+/* ==========================================
+   SPORTSPHERE — GLOBAL TRANSLATION SYSTEM
+   English 🇬🇧 | Kiswahili 🇰🇪
+========================================== */
 
-(function () {
-  const KEY = "sportsphereLanguage";
-  const originals = new WeakMap();
-  let timer = null;
+(() => {
+  "use strict";
 
-  function language() {
-    return localStorage.getItem(KEY) || "en";
+  const STORAGE_KEY = "sportsphereLanguage";
+
+  const translations = {
+    en: {},
+    sw: {
+      "Home": "Nyumbani",
+      "Explore": "Gundua",
+      "Sports": "Michezo",
+      "Football": "Mpira wa miguu",
+      "Basketball": "Mpira wa kikapu",
+      "Tennis": "Tenisi",
+      "Volleyball": "Mpira wa wavu",
+      "News": "Habari",
+      "Latest News": "Habari za hivi karibuni",
+      "Sports News": "Habari za michezo",
+      "Fixtures": "Ratiba ya mechi",
+      "Results": "Matokeo",
+      "Standings": "Msimamo",
+      "Teams": "Timu",
+      "Players": "Wachezaji",
+      "Leagues": "Ligi",
+      "Competitions": "Mashindano",
+      "Matches": "Mechi",
+      "Live": "Moja kwa moja",
+      "Upcoming": "Zinazokuja",
+      "Completed": "Zilizokamilika",
+      "Search": "Tafuta",
+      "Search sports": "Tafuta michezo",
+      "Search here": "Tafuta hapa",
+      "Profile": "Wasifu",
+      "My Profile": "Wasifu wangu",
+      "Edit Profile": "Hariri wasifu",
+      "Settings": "Mipangilio",
+      "Account Settings": "Mipangilio ya akaunti",
+      "Privacy Settings": "Mipangilio ya faragha",
+      "Language": "Lugha",
+      "Select Language": "Chagua lugha",
+      "English": "Kiingereza",
+      "Swahili": "Kiswahili",
+      "Notifications": "Arifa",
+      "Messages": "Ujumbe",
+      "Connections": "Miunganisho",
+      "Friends": "Marafiki",
+      "Following": "Unafuata",
+      "Followers": "Wafuasi",
+      "Saved": "Zilizohifadhiwa",
+      "Favorites": "Vipendwa",
+      "About": "Kuhusu",
+      "Help": "Msaada",
+      "Contact Us": "Wasiliana nasi",
+      "Log In": "Ingia",
+      "Login": "Ingia",
+      "Sign In": "Ingia",
+      "Sign Up": "Jisajili",
+      "Register": "Jisajili",
+      "Log Out": "Toka",
+      "Logout": "Toka",
+      "Password": "Nenosiri",
+      "Email": "Barua pepe",
+      "Username": "Jina la mtumiaji",
+      "Name": "Jina",
+      "Full Name": "Jina kamili",
+      "Save": "Hifadhi",
+      "Save Changes": "Hifadhi mabadiliko",
+      "Cancel": "Ghairi",
+      "Delete": "Futa",
+      "Edit": "Hariri",
+      "Update": "Sasisha",
+      "Submit": "Wasilisha",
+      "Send": "Tuma",
+      "Share": "Shiriki",
+      "Upload": "Pakia",
+      "Loading...": "Inapakia...",
+      "Loading": "Inapakia",
+      "No results found": "Hakuna matokeo yaliyopatikana",
+      "View All": "Tazama yote",
+      "See More": "Tazama zaidi",
+      "Read More": "Soma zaidi",
+      "Back": "Rudi",
+      "Next": "Endelea",
+      "Previous": "Iliyotangulia",
+      "Today": "Leo",
+      "Yesterday": "Jana",
+      "Tomorrow": "Kesho",
+      "Time": "Muda",
+      "Date": "Tarehe",
+      "Status": "Hali",
+      "Description": "Maelezo",
+      "Category": "Kategoria",
+      "General": "Jumla",
+      "Other": "Nyingine",
+      "Welcome": "Karibu",
+      "Welcome Back": "Karibu tena",
+      "Get Started": "Anza",
+      "Discover sports": "Gundua michezo",
+      "Stay updated": "Endelea kupata taarifa",
+      "Your account": "Akaunti yako",
+      "Account": "Akaunti",
+      "Security": "Usalama",
+      "Change Password": "Badilisha nenosiri",
+      "Confirm Password": "Thibitisha nenosiri",
+      "Current Password": "Nenosiri la sasa",
+      "New Password": "Nenosiri jipya",
+      "Enable Notifications": "Washa arifa",
+      "Disable Notifications": "Zima arifa",
+      "Privacy": "Faragha",
+      "Public": "Wazi kwa wote",
+      "Private": "Faragha",
+      "Dark Mode": "Hali ya giza",
+      "Light Mode": "Hali ya mwanga",
+      "No data available": "Hakuna data inayopatikana",
+      "Try Again": "Jaribu tena",
+      "Something went wrong": "Hitilafu imetokea",
+      "Success": "Imefanikiwa",
+      "Failed": "Imeshindikana",
+      "Close": "Funga",
+      "Open": "Fungua",
+      "Menu": "Menyu",
+      "Dashboard": "Dashibodi",
+      "Home Page": "Ukurasa wa nyumbani",
+      "Sportsphere": "SPORTSPHERE"
+    }
+  };
+
+  const originalTexts = new WeakMap();
+  const translatedTexts = new WeakMap();
+  const originalAttributes = new WeakMap();
+
+  let currentLanguage = "en";
+  let observer = null;
+  let applying = false;
+
+  function getLanguage() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      return saved === "sw" ? "sw" : "en";
+    } catch {
+      return "en";
+    }
   }
 
-  function translate(value) {
-    if (language() !== "sw") return value;
+  function translateText(text) {
+    const clean = text.trim();
 
-    const trimmed = value.trim();
-    const translated = SPORTS_TRANSLATIONS[trimmed];
+    if (!clean) return text;
 
-    if (!translated) return value;
+    const dictionary = translations[currentLanguage];
+    const translated = dictionary[clean];
 
-    return value.replace(trimmed, translated);
+    if (!translated) return text;
+
+    const start = text.indexOf(clean);
+    return text.slice(0, start) +
+      translated +
+      text.slice(start + clean.length);
   }
 
-  function remember(node, value) {
-    if (!originals.has(node)) originals.set(node, value);
-    return originals.get(node);
+  function translateTextNode(node) {
+    if (!node || node.nodeType !== Node.TEXT_NODE) return;
+
+    const parent = node.parentElement;
+
+    if (!parent) return;
+
+    if (
+      parent.closest(
+        "script, style, noscript, textarea, code, pre, [data-no-translate]"
+      )
+    ) return;
+
+    let original = originalTexts.get(node);
+
+    if (original === undefined) {
+      original = node.textContent;
+      originalTexts.set(node, original);
+    }
+
+    const lastTranslated = translatedTexts.get(node);
+
+    if (lastTranslated !== undefined &&
+        node.textContent !== lastTranslated) {
+      original = node.textContent;
+      originalTexts.set(node, original);
+    }
+
+    if (currentLanguage === "en") {
+      node.textContent = original;
+      translatedTexts.set(node, original);
+      return;
+    }
+
+    const result = translateText(original);
+
+    node.textContent = result;
+    translatedTexts.set(node, result);
   }
 
-  function applyTranslations() {
-    if (!document.body) return;
+  function translateAttributes(element) {
+    const attributes = [
+      "placeholder",
+      "title",
+      "aria-label",
+      "alt"
+    ];
 
-    document.documentElement.lang = language();
+    let saved = originalAttributes.get(element);
+
+    if (!saved) {
+      saved = {};
+      originalAttributes.set(element, saved);
+    }
+
+    attributes.forEach(attribute => {
+      if (!element.hasAttribute(attribute)) return;
+
+      if (saved[attribute] === undefined) {
+        saved[attribute] = element.getAttribute(attribute);
+      }
+
+      const original = saved[attribute];
+
+      if (currentLanguage === "en") {
+        element.setAttribute(attribute, original);
+      } else {
+        element.setAttribute(
+          attribute,
+          translateText(original)
+        );
+      }
+    });
+  }
+
+  function translateElement(element) {
+    if (!element || element.nodeType !== Node.ELEMENT_NODE) return;
+
+    translateAttributes(element);
 
     const walker = document.createTreeWalker(
-      document.body,
+      element,
       NodeFilter.SHOW_TEXT
     );
 
     let node;
 
     while ((node = walker.nextNode())) {
-      const parent = node.parentElement;
-
-      if (!parent) continue;
-
-      if (
-        ["SCRIPT", "STYLE", "NOSCRIPT"].includes(parent.tagName) ||
-        parent.isContentEditable
-      ) continue;
-
-      const original = remember(node, node.textContent);
-
-      if (original.trim()) {
-        node.textContent = translate(original);
-      }
+      translateTextNode(node);
     }
-
-    document.querySelectorAll(
-      "input[placeholder], textarea[placeholder], input[aria-label], button[aria-label], [title]"
-    ).forEach(element => {
-      ["placeholder", "aria-label", "title"].forEach(attribute => {
-        if (!element.hasAttribute(attribute)) return;
-
-        const original = element.dataset["original" + attribute] ||
-          element.getAttribute(attribute);
-
-        element.dataset["original" + attribute] = original;
-        element.setAttribute(attribute, translate(original));
-      });
-    });
-
-    document.querySelectorAll("select option").forEach(option => {
-      const original = option.dataset.originalText ||
-        option.textContent;
-
-      option.dataset.originalText = original;
-      option.textContent = translate(original);
-    });
   }
 
-  window.setSportsphereLanguage = function (lang) {
-    if (!["en", "sw"].includes(lang)) return;
+  function applyLanguage(language) {
+    currentLanguage = language === "sw" ? "sw" : "en";
 
-    localStorage.setItem(KEY, lang);
-    applyTranslations();
-  };
+    applying = true;
 
-  document.addEventListener("DOMContentLoaded", function () {
-    const selector = document.querySelector("#languageSelect");
+    document.documentElement.lang = currentLanguage;
 
-    if (selector) {
-      selector.value = language();
+    translateElement(document.body);
 
-      selector.addEventListener("change", function () {
-        window.setSportsphereLanguage(this.value);
-      });
+    document.querySelectorAll(
+      "#languageSelect, [data-language-selector]"
+    ).forEach(select => {
+      select.value = currentLanguage;
+    });
+
+    applying = false;
+
+    try {
+      localStorage.setItem(STORAGE_KEY, currentLanguage);
+    } catch (error) {
+      console.warn("Could not save language preference.", error);
     }
 
-    applyTranslations();
+    document.dispatchEvent(
+      new CustomEvent("sportsphere:languageChanged", {
+        detail: { language: currentLanguage }
+      })
+    );
+  }
 
-    const observer = new MutationObserver(function () {
-      clearTimeout(timer);
-      timer = setTimeout(applyTranslations, 150);
+  function watchPageChanges() {
+    if (observer) observer.disconnect();
+
+    observer = new MutationObserver(mutations => {
+      if (applying) return;
+
+      applying = true;
+
+      mutations.forEach(mutation => {
+        if (mutation.type === "characterData") {
+          translateTextNode(mutation.target);
+        }
+
+        mutation.addedNodes.forEach(node => {
+          if (node.nodeType === Node.TEXT_NODE) {
+            translateTextNode(node);
+          } else if (node.nodeType === Node.ELEMENT_NODE) {
+            translateElement(node);
+          }
+        });
+
+        if (mutation.type === "attributes") {
+          translateAttributes(mutation.target);
+        }
+      });
+
+      applying = false;
     });
 
     observer.observe(document.body, {
       childList: true,
-      subtree: true
+      subtree: true,
+      characterData: true,
+      attributes: true,
+      attributeFilter: [
+        "placeholder",
+        "title",
+        "aria-label",
+        "alt"
+      ]
     });
-  });
+  }
+
+  function connectLanguageControls() {
+    document.querySelectorAll(
+      "#languageSelect, [data-language-selector]"
+    ).forEach(select => {
+      select.addEventListener("change", () => {
+        applyLanguage(select.value);
+      });
+    });
+  }
+
+  function initialize() {
+    currentLanguage = getLanguage();
+
+    connectLanguageControls();
+    applyLanguage(currentLanguage);
+    watchPageChanges();
+
+    window.SPORTSPHERE_TRANSLATION = {
+      applyLanguage,
+      getLanguage: () => currentLanguage,
+      addTranslations(dictionary) {
+        Object.assign(translations.sw, dictionary);
+        applyLanguage(currentLanguage);
+      }
+    };
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initialize);
+  } else {
+    initialize();
+  }
+
 })();
