@@ -102,41 +102,47 @@
       <span>›</span>
     </div>
   </main>
-
 <script>
 const toggle = document.getElementById("notificationsToggle");
 
-function saveNotificationSetting(value) {
+function saveSetting(key, value) {
   try {
-    localStorage.setItem("sportsphereNotifications", value);
+    localStorage.setItem(key, value);
   } catch (error) {
-    document.cookie = "sportsphereNotifications=" + value + ";path=/;max-age=31536000;SameSite=Lax";
+    document.cookie = key + "=" + value + ";path=/;max-age=31536000;SameSite=Lax";
   }
 }
 
-function getNotificationSetting() {
+function getSetting(key, fallback) {
   try {
-    const saved = localStorage.getItem("sportsphereNotifications");
+    const saved = localStorage.getItem(key);
     if (saved !== null) return saved;
   } catch (error) {}
 
-  const match = document.cookie.match(/(?:^|;\s*)sportsphereNotifications=(on|off)/);
-  return match ? match[1] : "on";
+  const match = document.cookie.match(
+    new RegExp("(?:^|;\\s*)" + key + "=([^;]+)")
+  );
+
+  return match ? match[1] : fallback;
 }
 
-toggle.checked = getNotificationSetting() === "on";
+// Notifications
+toggle.checked = getSetting("sportsphereNotifications", "on") === "on";
 
 toggle.addEventListener("change", function() {
-  saveNotificationSetting(this.checked ? "on" : "off");
+  saveSetting("sportsphereNotifications", this.checked ? "on" : "off");
 });
-  const languageSelect = document.getElementById("languageSelect");
 
-languageSelect.value = localStorage.getItem("sportsphereLanguage") || "en";
+// Language
+const languageSelect = document.getElementById("languageSelect");
+
+languageSelect.value = getSetting("sportsphereLanguage", "en");
 
 languageSelect.addEventListener("change", function() {
-  localStorage.setItem("sportsphereLanguage", this.value);
+  saveSetting("sportsphereLanguage", this.value);
 });
 </script>
+
 
 </body>
 </html>
