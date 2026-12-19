@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings | SPORTSPHERE</title>
+  <link rel="stylesheet" href="style.css?v=4">
+  <style>
+    .settings-page {
+      max-width: 650px;
+      margin: 25px auto;
+      padding: 18px;
+    }
+    .settings-page h1 {
+      font-size: 25px;
+      margin-bottom: 22px;
+    }
+    .setting-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 17px 2px;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+    .setting-row strong {
+      display: block;
+      font-size: 15px;
+    }
+    .setting-row small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .setting-row input,
+    .setting-row select {
+      accent-color: var(--green);
+    }
+    .setting-row select {
+      background: var(--surface);
+      color: var(--white);
+      border: 1px solid var(--border);
+      padding: 8px;
+      border-radius: 6px;
+    }
+    .back-link {
+      color: var(--green);
+      text-decoration: none;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <main class="settings-page">
+    <a class="back-link" href="profile.html">← Back</a>
+    <h1>Settings</h1>
+
+    <div class="setting-row">
+      <div><strong>Account</strong><small>Account information</small></div>
+      <span>›</span>
+    </div>
+
+    <div class="setting-row">
+      <div><strong>Notifications</strong><small>Notification preferences</small></div>
+      <input type="checkbox" checked>
+    </div>
+
+    <div class="setting-row">
+      <div><strong>Privacy</strong><small>Privacy preferences</small></div>
+      <span>›</span>
+    </div>
+
+    <div class="setting-row">
+      <div><strong>Language</strong></div>
+      <select>
+        <option>English</option>
+        <option>Swahili</option>
+      </select>
+    </div>
+
+    <div class="setting-row">
+      <div><strong>Appearance</strong></div>
+      <select>
+        <option>Dark</option>
+        <option>Light</option>
+      </select>
+    </div>
+
+    <div class="setting-row">
+      <div><strong>Security</strong><small>Account security</small></div>
+      <span>›</span>
+    </div>
+
+    <div class="setting-row">
+      <div><strong>Log Out</strong></div>
+      <span>›</span>
+    </div>
+  </main>
+</body>
+</html>
