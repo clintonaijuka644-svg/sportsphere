@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account Settings | SPORTSPHERE</title>
+  <link rel="stylesheet" href="style.css?v=4">
+  <style>
+    .account-page {
+      max-width: 600px;
+      margin: 25px auto;
+      padding: 18px;
+    }
+    .account-page h1 {
+      font-size: 24px;
+      margin: 20px 0;
+    }
+    .account-field {
+      margin-bottom: 17px;
+    }
+    .account-field label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+    .account-field input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--white);
+      font-size: 14px;
+    }
+    .account-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .account-actions button {
+      padding: 11px 17px;
+      border: 0;
+      border-radius: 6px;
+      background: var(--green);
+      color: #111;
+      font-weight: bold;
+    }
+    .back-link {
+      color: var(--green);
+      text-decoration: none;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <main class="account-page">
+    <a class="back-link" href="settings.html">← Settings</a>
+    <h1>Account</h1>
+
+    <div class="account-field">
+      <label>Full Name</label>
+      <input type="text" placeholder="Enter full name">
+    </div>
+
+    <div class="account-field">
+      <label>Email Address</label>
+      <input type="email" placeholder="Enter email address">
+    </div>
+
+    <div class="account-field">
+      <label>Username</label>
+      <input type="text" placeholder="Enter username">
+    </div>
+
+    <div class="account-field">
+      <label>Country</label>
+      <input type="text" placeholder="Enter country">
+    </div>
+
+    <div class="account-actions">
+      <button type="button" onclick="alert('Account saving is not connected yet.')">Save Changes</button>
+    </div>
+  </main>
+</body>
+</html>
