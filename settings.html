@@ -100,17 +100,34 @@
       <span>›</span>
     </div>
   </main>
-  <script>
-  const toggle = document.getElementById("notificationsToggle");
 
-  toggle.checked = localStorage.getItem("sportsphereNotifications") !== "off";
+<script>
+const toggle = document.getElementById("notificationsToggle");
 
-  toggle.addEventListener("change", function () {
-    localStorage.setItem(
-      "sportsphereNotifications",
-      this.checked ? "on" : "off"
-    );
-  });
-  </script>
+function saveNotificationSetting(value) {
+  try {
+    localStorage.setItem("sportsphereNotifications", value);
+  } catch (error) {
+    document.cookie = "sportsphereNotifications=" + value + ";path=/;max-age=31536000;SameSite=Lax";
+  }
+}
+
+function getNotificationSetting() {
+  try {
+    const saved = localStorage.getItem("sportsphereNotifications");
+    if (saved !== null) return saved;
+  } catch (error) {}
+
+  const match = document.cookie.match(/(?:^|;\s*)sportsphereNotifications=(on|off)/);
+  return match ? match[1] : "on";
+}
+
+toggle.checked = getNotificationSetting() === "on";
+
+toggle.addEventListener("change", function() {
+  saveNotificationSetting(this.checked ? "on" : "off");
+});
+</script>
+
 </body>
 </html>
