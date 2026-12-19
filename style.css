@@ -157,3 +157,66 @@ img {
     border-radius: 11px;
   }
 }
+
+/* SPORTSPHERE — Match card polish */
+
+.match-card {
+  padding: 17px;
+  margin-bottom: 13px;
+  background: linear-gradient(145deg, #14212a, #0e171e);
+  border: 1px solid #263943;
+  border-radius: 15px;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.16);
+}
+
+.match-card:hover {
+  border-color: #a3e635;
+  box-shadow: 0 7px 22px rgba(163, 230, 53, 0.08);
+}
+
+.match-card h3 {
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.match-card p {
+  font-size: 12px;
+  color: #9aabb5;
+}
+
+.match-card .teams,
+.match-card .match-teams {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 15px 0;
+}
+
+.match-card .team {
+  flex: 1;
+  text-align: center;
+  font-weight: 700;
+  color: #f4f7f8;
+}
+
+.match-card .vs {
+  color: #a3e635;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.match-card .time,
+.match-card .match-time {
+  color: #a3e635;
+  font-weight: 700;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .match-card {
+    padding: 14px;
+    margin-bottom: 10px;
+  }
+}
+
