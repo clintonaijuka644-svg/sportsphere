@@ -168,9 +168,12 @@ const translations = {
       });
     }
 
-    const observer = new MutationObserver(() => {
-      translatePage();
-    });
+  let translationTimer;
+
+const observer = new MutationObserver(() => {
+  clearTimeout(translationTimer);
+  translationTimer = setTimeout(translatePage, 150);
+});
 
     observer.observe(document.body, {
       childList: true,
